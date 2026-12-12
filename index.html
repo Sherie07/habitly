@@ -1,12 +1,13 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Habitly - Build Better Habits</title>
 
-    <!-- CSS stylesheet -->
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -14,54 +15,81 @@
 
     <!-- Header -->
     <header class="header">
+
         <div class="logo">
             <h1>Habitly<span>.</span></h1>
             <p>Build habits that stick</p>
         </div>
 
         <div class="header-right">
-            <p>Sunday, 6 December 2026</p>
+            <p id="currentDate"></p>
             <span class="theme-icon">☾</span>
         </div>
+
     </header>
 
 
     <main class="container">
 
-        <!-- Summary Section -->
+        <!-- Daily Quote -->
+        <section class="quote-card">
+
+            <h2>Daily Inspiration ✨</h2>
+
+            <p id="quoteText">Loading your daily motivation...</p>
+
+            <span id="quoteAuthor"></span>
+
+        </section>
+
+
+        <!-- Summary Statistics -->
         <section class="stats">
 
             <div class="stat-card">
-                <h2>0/5</h2>
+                <h2 id="doneCount">0/0</h2>
                 <p>Done today</p>
             </div>
 
             <div class="stat-card">
-                <h2>0 days</h2>
+                <h2 id="bestStreak">0 days</h2>
                 <p>Best streak</p>
             </div>
 
             <div class="stat-card">
-                <h2>0%</h2>
+                <h2 id="weekRate">0%</h2>
                 <p>Week rate</p>
             </div>
 
         </section>
 
 
-        <!-- Add Habit Section -->
+        <!-- Add Habit -->
         <section class="add-habit">
 
-            <h2>Add a habit</h2>
+            <h2>Add a Habit</h2>
 
-            <div class="habit-input">
+            <form id="habitForm" class="habit-input">
+
                 <input
                     type="text"
+                    id="habitName"
                     placeholder="e.g. Stretch for 10 minutes"
+                    required
                 >
 
-                <button type="button">+ Add habit</button>
-            </div>
+                <input
+                    type="text"
+                    id="habitEmoji"
+                    placeholder="Emoji e.g. 💧"
+                    maxlength="4"
+                >
+
+                <button type="submit">+ Add Habit</button>
+
+            </form>
+
+            <p id="formMessage" aria-live="polite"></p>
 
         </section>
 
@@ -69,44 +97,11 @@
         <!-- Weekly Progress -->
         <section class="weekly-progress">
 
-            <h2>This week</h2>
+            <h2>This Week</h2>
 
-            <div class="week-grid">
+            <div class="week-grid" id="weekGrid">
 
-                <div class="day">
-                    <p>Mon</p>
-                    <span>30</span>
-                </div>
-
-                <div class="day">
-                    <p>Tue</p>
-                    <span>1</span>
-                </div>
-
-                <div class="day">
-                    <p>Wed</p>
-                    <span>2</span>
-                </div>
-
-                <div class="day">
-                    <p>Thu</p>
-                    <span>3</span>
-                </div>
-
-                <div class="day">
-                    <p>Fri</p>
-                    <span>4</span>
-                </div>
-
-                <div class="day">
-                    <p>Sat</p>
-                    <span>5</span>
-                </div>
-
-                <div class="day">
-                    <p>Sun</p>
-                    <span>6</span>
-                </div>
+                <!-- Week days can be added in Week 3 -->
 
             </div>
 
@@ -117,53 +112,25 @@
         <section class="habits-section">
 
             <div class="section-heading">
-                <h2>Your habits</h2>
-
-                <div class="filters">
-                    <button>All</button>
-                    <button>Done today</button>
-                    <button>Pending</button>
-                </div>
+                <h2>Your Habits</h2>
             </div>
 
+            <!-- JavaScript will generate habit cards here -->
+            <div class="habit-grid" id="habitGrid">
 
-            <!-- Habit Cards -->
-            <div class="habit-grid">
+            </div>
 
-                <div class="habit-card">
-                    <span class="habit-icon">💧</span>
-                    <h3>Drink Water</h3>
-                    <p>Stay hydrated</p>
-                    <span class="streak">🔥 0 day streak</span>
-                </div>
+            <!-- Empty state -->
+            <div id="emptyState" class="empty-state" hidden>
 
-                <div class="habit-card">
-                    <span class="habit-icon">📚</span>
-                    <h3>Read Books</h3>
-                    <p>Read for 20 minutes</p>
-                    <span class="streak">🔥 0 day streak</span>
-                </div>
+                <h2>🌱</h2>
 
-                <div class="habit-card">
-                    <span class="habit-icon">🏃</span>
-                    <h3>Exercise</h3>
-                    <p>Move your body</p>
-                    <span class="streak">🔥 0 day streak</span>
-                </div>
+                <h3>No habits yet!</h3>
 
-                <div class="habit-card">
-                    <span class="habit-icon">🧘</span>
-                    <h3>Meditation</h3>
-                    <p>Relax your mind</p>
-                    <span class="streak">🔥 0 day streak</span>
-                </div>
-
-                <div class="habit-card">
-                    <span class="habit-icon">💻</span>
-                    <h3>Learn Coding</h3>
-                    <p>Practice every day</p>
-                    <span class="streak">🔥 0 day streak</span>
-                </div>
+                <p>
+                    Add your first habit and start building
+                    a better routine today.
+                </p>
 
             </div>
 
@@ -174,9 +141,17 @@
 
     <!-- Footer -->
     <footer>
+
         <p>Built with 💚 for better habits</p>
+
         <p>CodGen Frontend Internship</p>
+
     </footer>
 
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
 </body>
+
 </html>
